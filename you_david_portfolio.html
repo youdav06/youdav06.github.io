@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David You, Mechanical Engineering Portfolio</title>
+<meta name="description" content="David You is a mechanical engineering student at Northeastern University who designs, builds, and tests hardware. Open to mechanical engineering co-op roles.">
+<meta name="theme-color" content="#173A6A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,600;62..125,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blueprint: #173A6A;   /* cyanotype drafting blue */
+    --blueprint-deep: #102B50;
+    --line: #E6EDF7;        /* white linework on blueprint */
+    --line-soft: #A9C1E0;
+    --paper: #F4F6F9;       /* cool drawing paper */
+    --tint: #E5ECF5;
+    --ink: #15202D;
+    --graphite: #566271;
+    --rule: #CDD6E1;
+    --redline: #D7263D;     /* markup red */
+    --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--font); font-stretch: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--redline); outline-offset: 3px; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+  img { max-width: 100%; }
+  .project > *, .hero-body > *, .sheets > *, .skills > * { min-width: 0; }
+
+  /* ---------- Blueprint sheets (hero and contact) ---------- */
+  .blueprint {
+    position: relative; color: var(--line); background-color: var(--blueprint);
+    background-image:
+      linear-gradient(rgba(230,237,247,.13) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230,237,247,.13) 1px, transparent 1px),
+      linear-gradient(rgba(230,237,247,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230,237,247,.05) 1px, transparent 1px);
+    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+  }
+  /* inset border, as on a drawing sheet */
+  .blueprint::before {
+    content: ""; position: absolute; inset: 0.75rem; pointer-events: none;
+    border: 1px solid rgba(230,237,247,.45);
+  }
+  .blueprint a:focus-visible { outline-color: var(--line); }
+
+  /* Header */
+  .top { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 2rem 0 0; }
+  .brand { font-weight: 600; font-stretch: 125%; text-decoration: none; letter-spacing: 0.01em; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 0.9375rem; }
+  .top nav a { color: var(--line-soft); text-decoration: none; }
+  .top nav a:hover { color: #fff; }
+
+  /* Hero */
+  .hero { position: relative; padding: 5rem 0 5.5rem; }
+  .hero h1 {
+    margin: 0; color: #fff; font-weight: 800; font-stretch: 125%;
+    font-size: clamp(3.25rem, 11vw, 8.5rem); line-height: 0.9; letter-spacing: -0.035em;
+  }
+
+  /* Dimension line under the name: the signature element */
+  .dim {
+    position: relative; display: flex; align-items: center; gap: 0.9rem;
+    height: 1.75rem; margin: 1.5rem 0 3rem;
+    border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+    font-size: 0.9375rem; color: var(--line-soft);
+  }
+  .dim::before, .dim::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .dim::before { transform-origin: right center; }
+  .dim::after { transform-origin: left center; }
+  .dim .arrow { position: absolute; top: 50%; width: 12px; height: 8px; margin-top: -4px; background: var(--redline); }
+  .dim .arrow.l { left: 0; clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+  .dim .arrow.r { right: 0; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .dim .label { white-space: nowrap; }
+  @media (max-width: 560px) {
+    .dim { height: auto; min-height: 2.75rem; gap: 0.6rem; }
+    .dim::before, .dim::after { min-width: 2.25rem; }
+    .dim .label { white-space: normal; text-align: center; line-height: 1.3; font-size: 0.875rem; }
+  }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  .dim::before, .dim::after { animation: draw 900ms cubic-bezier(.2,.7,.2,1) both 200ms; }
+  .dim .arrow, .dim .label { animation: appear 300ms ease-out both 1000ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .dim::before, .dim::after, .dim .arrow, .dim .label { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  .hero-body { display: grid; gap: 3rem; grid-template-columns: 1fr; align-items: end; }
+  .lede { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.45; max-width: 32rem; margin: 0 0 2rem; color: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-block; padding: 0.85rem 1.25rem; border: 1.5px solid currentColor;
+    font: 600 0.9375rem/1 var(--font); text-decoration: none; background: transparent;
+    transition: background-color 150ms, border-color 150ms, color 150ms;
+  }
+  .btn.primary { background: #fff; border-color: #fff; color: var(--blueprint); }
+  .btn:hover { border-color: var(--redline); background: var(--redline); color: #fff; }
+
+  /* Title block, drawn in white linework */
+  .title-block { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border: 1.5px solid var(--line); background: rgba(16,43,80,.55); }
+  .title-block div { padding: 0.65rem 0.85rem; border-right: 1px solid rgba(230,237,247,.6); border-bottom: 1px solid rgba(230,237,247,.6); }
+  .title-block div:nth-child(2n) { border-right: 0; }
+  .title-block div:last-child { border-bottom: 0; }
+  .title-block .wide { grid-column: 1 / -1; border-right: 0; }
+  .title-block dt { font-size: 0.75rem; color: var(--line-soft); }
+  .title-block dd { margin: 0.1rem 0 0; font-weight: 600; font-size: 0.975rem; line-height: 1.35; color: #fff; }
+  @media (min-width: 900px) { .hero-body { grid-template-columns: 1fr 25rem; } }
+
+  /* ---------- Paper sections ---------- */
+  .band { padding: 5.5rem 0; }
+  .band + .band { border-top: 1px solid var(--rule); }
+  .band.tint { background: var(--tint); border-top: 0; }
+  h2 { margin: 0 0 0.6rem; font-weight: 800; font-stretch: 125%; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .intro { color: var(--graphite); max-width: 36rem; margin: 0 0 3rem; }
+
+  /* Featured projects */
+  .project { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); padding: 3rem 0; border-top: 1px solid var(--rule); }
+  .project:first-of-type { border-top: 0; padding-top: 0; }
+  .project h3 { margin: 0 0 0.3rem; font-weight: 600; font-stretch: 112%; font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.15; letter-spacing: -0.01em; }
+  .context { margin: 0 0 1.25rem; color: var(--graphite); font-size: 0.9375rem; }
+  .project p { max-width: 38rem; margin: 0 0 0.9rem; }
+
+  .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); margin: 1.75rem 0; max-width: 38rem; border-top: 2px solid var(--blueprint); }
+  .specs div { padding: 0.75rem 0.75rem 0.75rem 0; border-bottom: 1px solid var(--rule); }
+  .specs dt { font-size: 0.8125rem; color: var(--graphite); }
+  .specs dd { margin: 0; color: var(--blueprint); font-weight: 800; font-stretch: 112%; font-size: 1.55rem; line-height: 1.2; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
+  .tools li { font-size: 0.8125rem; padding: 0.25rem 0.6rem; border: 1px solid var(--rule); background: #fff; color: var(--graphite); }
+
+  .views { margin: 0; align-self: start; display: grid; gap: 1.25rem; }
+  .view { margin: 0; }
+  .view img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1.5px solid var(--ink); background: var(--tint); }
+  .view figcaption { margin-top: 0.45rem; font-size: 0.8125rem; color: var(--graphite); line-height: 1.4; }
+  .view figcaption b { color: var(--redline); font-weight: 600; margin-right: 0.35rem; }
+  @media (min-width: 900px) {
+    .project { grid-template-columns: 1fr 27rem; gap: 4rem; }
+    .project:nth-of-type(even) { grid-template-columns: 27rem 1fr; }
+    .project:nth-of-type(even) .views { order: -1; }
+  }
+
+  /* More projects: compact sheets in a row */
+  .more { margin-top: 4.5rem; }
+  .more h3.group { margin: 0 0 1.5rem; font-weight: 600; font-stretch: 112%; font-size: 1.25rem; }
+  .sheets { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+  .sheet { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--rule); border-top: 3px solid var(--blueprint); padding: 1.5rem 1.5rem 1.25rem; }
+  .sheet h4 { margin: 0 0 0.25rem; font-weight: 600; font-stretch: 112%; font-size: 1.2rem; line-height: 1.25; }
+  .sheet .context { margin-bottom: 0.9rem; font-size: 0.875rem; }
+  .sheet p { margin: 0 0 1.25rem; font-size: 0.975rem; }
+  .sheet .specs { margin: auto 0 1rem; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); border-top-width: 1px; }
+  .sheet .specs dd { font-size: 1.25rem; }
+
+  /* Experience */
+  .jobs { list-style: none; margin: 0; padding: 0; max-width: 52rem; border-top: 2px solid var(--ink); }
+  .jobs li { display: grid; grid-template-columns: 1fr; gap: 0.25rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+  .jobs .when { font-size: 0.9375rem; color: var(--graphite); }
+  .jobs h3 { margin: 0; font-weight: 600; font-size: 1.1875rem; line-height: 1.3; }
+  .jobs .org { display: block; color: var(--blueprint); font-weight: 500; font-size: 1rem; }
+  .jobs p { margin: 0.45rem 0 0; max-width: 38rem; }
+  @media (min-width: 720px) { .jobs li { grid-template-columns: 12rem 1fr; gap: 1.5rem; } }
+
+  /* Skills */
+  .skills { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); border-top: 2px solid var(--blueprint); }
+  .skills > div { padding: 1.25rem 1.5rem 1.25rem 0; }
+  .skills h3 { margin: 0 0 0.4rem; font-weight: 600; font-size: 1.0625rem; color: var(--blueprint); }
+  .skills p { margin: 0; color: var(--ink); font-size: 0.9375rem; }
+  .involvement { margin: 2.5rem 0 0; max-width: 46rem; color: var(--graphite); }
+  .involvement strong { color: var(--ink); font-weight: 600; }
+
+  /* Contact */
+  .contact { padding: 6rem 0 2rem; }
+  .contact h2 { color: #fff; max-width: 14ch; font-size: clamp(2.4rem, 6.5vw, 4.5rem); line-height: 1; }
+  .contact p { color: var(--line-soft); max-width: 32rem; margin: 1.25rem 0 2.25rem; font-size: 1.125rem; }
+  footer { position: relative; margin-top: 5rem; padding: 1.5rem 0 2rem; font-size: 0.8125rem; color: var(--line-soft); border-top: 1px solid rgba(230,237,247,.3); }
+</style>
+</head>
+<body>
+
+<div class="blueprint">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#">David You</a>
+      <nav aria-label="Page sections">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <h1>David You</h1>
+      <div class="dim" aria-hidden="true">
+        <i class="arrow l"></i><span class="label">Mechanical Engineering, Northeastern University</span><i class="arrow r"></i>
+      </div>
+
+      <div class="hero-body">
+        <div>
+          <p class="lede">I design parts, build them, and test them until the numbers hold up. My work spans CAD and fabrication, embedded prototypes, and lab characterization of magnetic materials.</p>
+          <div class="actions">
+            <a class="btn primary" href="mailto:You.Dav@northeastern.edu">Email me</a>
+            <a class="btn" href="you_david_resume.pdf" download>Download résumé</a>
+            <a class="btn" href="https://www.linkedin.com/in/david-you-60a083379">LinkedIn</a>
+          </div>
+        </div>
+
+        <dl class="title-block" aria-label="Summary">
+          <div><dt>Discipline</dt><dd>Mechanical Engineering, B.S.</dd></div>
+          <div><dt>Graduation</dt><dd>May 2029</dd></div>
+          <div><dt>GPA</dt><dd>3.64, Dean’s List</dd></div>
+          <div><dt>Languages</dt><dd>English, Chinese</dd></div>
+          <div class="wide"><dt>Core tools</dt><dd>SOLIDWORKS, AutoCAD, MATLAB, Python, GD&amp;T</dd></div>
+          <div class="wide"><dt>Looking for</dt><dd>R&amp;D, manufacturing, product design, or aerospace co-op</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="work" class="band" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">Selected work</h2>
+      <p class="intro">What each project needed, what I did, and how I measured the result.</p>
+
+      <article class="project">
+        <div>
+          <h3>Borealga: spring-powered pickleball launcher</h3>
+          <p class="context">Team project, January to April 2026. Exhibited at Boston Children’s Museum Fun Labs.</p>
+          <p>We needed an interactive exhibit that launched a ball safely and consistently, then told kids right away whether they hit the target.</p>
+          <p>I designed the spring launcher and sized its 30.42 lb compression spring, then designed a PETG plunger and validated its fit and durability through repeated launch testing. For the target, I programmed an IR break-beam sensor on a Raspberry Pi Pico in MicroPython that lights an LED the moment a ball lands.</p>
+          <dl class="specs">
+            <div><dt>Launch reliability</dt><dd>100%</dd></div>
+            <div><dt>Shots tested</dt><dd>30+</dd></div>
+            <div><dt>Hit feedback</dt><dd>&lt;500 ms</dd></div>
+            <div><dt>Kids engaged</dt><dd>70+</dd></div>
+          </dl>
+          <ul class="tools" aria-label="Tools used">
+            <li>SOLIDWORKS</li><li>PETG 3D printing</li><li>Spring sizing</li><li>Raspberry Pi Pico</li><li>MicroPython</li>
+          </ul>
+        </div>
+        <div class="views">
+          <figure class="view">
+            <img src="images/borealga-launcher.jpg" alt="David loading the black spring-powered launcher, mounted on a wooden stand, at Boston Children’s Museum" width="1200" height="900">
+            <figcaption><b>View A</b>Loading the launcher at Fun Labs, April 2026</figcaption>
+          </figure>
+          <figure class="view">
+            <img src="images/borealga-targets.jpg" alt="Two wooden planter-box targets with painted tree cutouts set against a brick wall" width="980" height="735" loading="lazy">
+            <figcaption><b>View B</b>The target zone kids aimed for</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>OverIDE: integrated hardware system</h3>
+          <p class="context">Semester capstone, September to December 2025. Team lead.</p>
+          <p>Our team had to take a multi-subsystem design from concept to a working, verified build within one semester.</p>
+          <p>I led the team and reported schedule and risk to stakeholders. We delivered 3D CAD models and detail drawings for more than 25 components, and I integrated five hardware subsystems with over 500 lines of Python. When integration failed, I traced the causes through failure-mode analysis and verification protocols, with all code under Git version control.</p>
+          <dl class="specs">
+            <div><dt>Components drawn</dt><dd>25+</dd></div>
+            <div><dt>Subsystems integrated</dt><dd>5</dd></div>
+            <div><dt>Response reliability</dt><dd>95%</dd></div>
+          </dl>
+          <ul class="tools" aria-label="Tools used">
+            <li>AutoCAD</li><li>Laser cutting</li><li>Python</li><li>Git</li><li>Failure-mode analysis</li><li>Verification protocols</li>
+          </ul>
+        </div>
+        <div class="views">
+          <figure class="view">
+            <img src="images/overide-enclosure.jpg" alt="Laser-cut wooden box enclosure with a 16-key keypad, LCD screen, hinged door, and front dial" width="600" height="550" loading="lazy">
+            <figcaption><b>View A</b>Finished laser-cut enclosure with keypad, LCD, and dial</figcaption>
+          </figure>
+          <figure class="view">
+            <img src="images/overide-prototype.jpg" alt="Breadboard prototype with a Raspberry Pi Pico, four push buttons, an RGB LED, and a sensor module" width="1200" height="900" loading="lazy">
+            <figcaption><b>View B</b>Breadboard prototype used to bring up the subsystems</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <div class="more">
+        <h3 class="group">More projects</h3>
+        <div class="sheets">
+          <article class="sheet">
+            <h4>Ferrite core inductance characterization</h4>
+            <p class="context">Research, Keck Lab for Integrated Ferroics, May 2026 to present</p>
+            <p>The lab needed to know which nickel-zinc ferrite core gives the lowest loss. I built and tested the coil assemblies, validated field output with multimeter measurements and statistical error analysis, and swept each core from 10 kHz to 1 MHz. Across 10+ builds, inductance followed the expected N² trend, and I extracted core permeability by linear regression.</p>
+            <dl class="specs">
+              <div><dt>Sweep</dt><dd>10 kHz–1 MHz</dd></div>
+              <div><dt>Model confirmed</dt><dd>L ∝ N²</dd></div>
+            </dl>
+            <ul class="tools" aria-label="Tools used"><li>Coil fabrication</li><li>MATLAB</li><li>Linear regression</li></ul>
+          </article>
+
+          <article class="sheet">
+            <h4>Apple Hardware Technical Challenge</h4>
+            <p class="context">Competition, July 2026</p>
+            <p>A technical report proposing a product design upgrade, built on first-principles analysis. I set a quantified performance target, weighed the trade-offs, and wrote a verification test plan to show how the target would be proven.</p>
+            <dl class="specs">
+              <div><dt>Result</dt><dd>Winner</dd></div>
+              <div><dt>Award</dt><dd>Scholarship</dd></div>
+            </dl>
+            <ul class="tools" aria-label="Methods used"><li>First-principles analysis</li><li>Trade-off analysis</li><li>Test planning</li></ul>
+          </article>
+
+          <article class="sheet">
+            <h4>Autonomous navigation robot</h4>
+            <p class="context">Personal project, July to August 2024</p>
+            <p>A vehicle that finds its own way around obstacles, on a frame I designed rather than a kit. I 3D-printed 8 custom parts over 15+ build-and-test iterations to tune material and tolerances, then wrote 300+ lines of C++ for an Arduino Uno with ultrasonic sensors.</p>
+            <dl class="specs">
+              <div><dt>Detection</dt><dd>~92%</dd></div>
+              <div><dt>Stability gain</dt><dd>40%</dd></div>
+            </dl>
+            <ul class="tools" aria-label="Tools used"><li>SOLIDWORKS</li><li>FDM printing</li><li>Arduino C++</li></ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="band tint" aria-labelledby="exp-title">
+    <div class="wrap">
+      <h2 id="exp-title">Experience</h2>
+      <p class="intro">Full details are on my résumé.</p>
+      <ol class="jobs" reversed>
+        <li>
+          <span class="when">May 2026 to present</span>
+          <div>
+            <h3>Research Assistant <span class="org">W. M. Keck Laboratory for Integrated Ferroics</span></h3>
+            <p>Characterize nickel-zinc ferrite cores from 10 kHz to 1 MHz to find the lowest-loss option for inductive assemblies. I build and test the coil assemblies and validate them with multimeter measurements and statistical error analysis.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">July to August 2026</span>
+          <div>
+            <h3>EXP Explorer <span class="org">Makerspace at EXP, Northeastern</span></h3>
+            <p>Supported hands-on fabrication and assembly for student builds, operating SLA 3D printers, power tools, and industrial sewing equipment. Kept the shop’s equipment ready to use by diagnosing and fixing machine issues on the spot.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">March 2024 to present</span>
+          <div>
+            <h3>Customer Service Associate <span class="org">Town Pantry</span></h3>
+            <p>Handle 100+ transactions and $2,000+ per shift with zero discrepancies; trained 3 new team members.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="skills" class="band" aria-labelledby="skills-title">
+    <div class="wrap">
+      <h2 id="skills-title">Skills</h2>
+      <p class="intro">Grouped by the stage of the work.</p>
+      <div class="skills">
+        <div><h3>Design</h3><p>SOLIDWORKS, AutoCAD, 3D modeling, detail drawings, GD&amp;T, tolerance analysis, design for manufacturing</p></div>
+        <div><h3>Analyze</h3><p>Statics and free body diagrams, component sizing, material selection, statistical analysis</p></div>
+        <div><h3>Build and test</h3><p>FDM and SLA 3D printing, rapid prototyping, power tools, structured testing, verification and validation</p></div>
+        <div><h3>Code and document</h3><p>Python, MATLAB, C++, MicroPython, Arduino, Raspberry Pi, Excel, Git/GitHub, requirements traceability, configuration control, engineering change requests</p></div>
+      </div>
+      <p class="involvement"><strong>Involvement:</strong> Northeastern Electric Racing, American Society of Mechanical Engineers, Lead360, and Little Brothers – Friends of the Elderly.</p>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="blueprint contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Hiring a mechanical engineering co-op?</h2>
+    <p>I’d be glad to walk you through any of these projects. Email is the fastest way to reach me.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:You.Dav@northeastern.edu">You.Dav@northeastern.edu</a>
+      <a class="btn" href="you_david_resume.pdf" download>Download résumé</a>
+    </div>
+    <footer>David You, Boston, MA. Last updated December 2026.</footer>
+  </div>
+</section>
+
+</body>
+</html>
